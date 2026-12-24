@@ -2,7 +2,7 @@ from enum import Enum
 from htmlnode import LeafNode
 
 class TextType(Enum):
-	TEXT = "text"
+	TEXT = "'text'"
 	BOLD = "**bold text**"
 	ITALIC = "_italic text_"
 	CODE = "`code text`"
