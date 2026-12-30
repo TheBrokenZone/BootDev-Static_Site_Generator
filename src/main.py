@@ -1,5 +1,6 @@
 import os
 import shutil
+from generatepage import generatePage, generatePagesRecursive
 
 def copyStatic(dirFrom:str, dirTo:str, firstIter:bool=False) -> None:
 	if (firstIter):
@@ -27,5 +28,7 @@ def copyStatic(dirFrom:str, dirTo:str, firstIter:bool=False) -> None:
 def main() -> None:
 	copyStatic("./static/", "./public/", True)
 	#Will have to add a "." to the start of each filepath if debugging in the src directory.
+	#generatePage("./content/index.md", "./template.html", "./public/index.html")
+	generatePagesRecursive("./content", "./template.html", "./public")
 
 main()
