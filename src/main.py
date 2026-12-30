@@ -27,8 +27,9 @@ def copyStatic(dirFrom:str, dirTo:str, firstIter:bool=False) -> None:
 			copyStatic(currentFrom, currentTo)
 
 def main() -> None:
-	basepath = sys.argv[0]
-	if (basepath == ""):
+	if (len(sys.argv) > 1):
+		basepath = sys.argv[1]
+	else:
 		basepath = "/"
 
 	copyStatic("./static/", "./docs/", True)
