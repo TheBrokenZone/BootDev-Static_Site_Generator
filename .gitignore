@@ -1,2 +1,5 @@
 # Python-generated files
 __pycache__/
+
+#Project-generated files
+public/
