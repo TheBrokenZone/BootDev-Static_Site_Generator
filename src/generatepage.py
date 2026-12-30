@@ -14,7 +14,7 @@ def extractTitle(markdown:str) -> str:
 		raise Exception("Error: No h1 header found.")
 	return title
 
-def generatePage(fromPath:str, templatePath:str, destPath:str) -> None:
+def generatePage(fromPath:str, templatePath:str, destPath:str, basepath) -> None:
 	if ((not (os.path.exists(fromPath))) or (not (os.path.isfile(fromPath)))):
 		raise Exception(f"Error: File at {fromPath} either doesn't exist or isn't readable.")
 	if ((not (os.path.exists(templatePath))) or (not (os.path.isfile(templatePath)))):
@@ -35,13 +35,15 @@ def generatePage(fromPath:str, templatePath:str, destPath:str) -> None:
 
 	htmlPage = template.replace("{{ Title }}", htmlTitle)
 	htmlPage = htmlPage.replace("{{ Content }}", htmlContent)
+	htmlPage = htmlPage.replace('href="/', f'href="{basepath}')
+	htmlPage = htmlPage.replace('src="/', f'src="{basepath}')
 
 	dirsToDest = absDest.rsplit("/", 1)[0]
 	os.makedirs(dirsToDest, exist_ok=True)
 	with open(absDest, "w") as f:
 		f.write(htmlPage)
 
-def generatePagesRecursive(currentDirPath:str, templatePath:str, destDirPath:str):
+def generatePagesRecursive(currentDirPath:str, templatePath:str, destDirPath:str, basepath) -> None:
 	#Make sure everything exists
 	if (not (os.path.exists(currentDirPath))):
 		raise Exception(f"Error: Directory at {currentDirPath} doesn't exist.")
@@ -74,6 +76,8 @@ def generatePagesRecursive(currentDirPath:str, templatePath:str, destDirPath:str
 
 			htmlPage = template.replace("{{ Title }}", htmlTitle)
 			htmlPage = template.replace("{{ Content }}", htmlContent)
+			htmlPage = htmlPage.replace('href="/', f'href="{basepath}')
+			htmlPage = htmlPage.replace('src="/', f'src="{basepath}')
 
 			mdFilename = absFile.rsplit("/", 1)[1]
 			htmlFilename = mdFilename.replace(".md", ".html")
@@ -87,4 +91,4 @@ def generatePagesRecursive(currentDirPath:str, templatePath:str, destDirPath:str
 			newDest = os.path.join(absDest, file)
 			if (not (os.path.exists(newDest))):
 				os.mkdir(newDest)
-			generatePagesRecursive(absFile, absTemp, newDest)
+			generatePagesRecursive(absFile, absTemp, newDest, basepath)
